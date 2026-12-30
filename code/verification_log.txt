@@ -1,0 +1,195 @@
+Prescribed gaps in non-degenerate Berge-Turan problems
+Private verification record | 30 December 2026
+Raditya Muhyidin Wijaya | Independent Researcher | ORCID 0009-0000-7625-6596
+
+MANUSCRIPT AND SOURCE ARCHIVES
+Tectonic 0.17.0 | SOURCE_DATE_EPOCH=1798588800 | temporary empty Fontconfig configuration
+tectonic --keep-logs -Z deterministic-mode manuscript.tex
+Both archives contain exactly one regular file, manuscript.tex, at the root.
+Each was extracted into a separate empty directory and compiled there.
+Build output follows. Only the Tectonic engine was run.
+
+paper
+note: Running TeX ...
+note: Rerunning TeX because "manuscript.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `manuscript.pdf` (168.7958984375 KiB)
+note: Writing `manuscript.log` (10.111328125 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+Exit 0 | no warnings, box errors or unresolved references
+TeX SHA-256 8d14f9fcb184f0fdf9791d8b25a742fc67bb9522296a06e31bd8fc602a6760ed
+PDF SHA-256 4984bdbe40db7e65f5cc978332c9f97509dbf559b8e7f79bd862ba46c0b2d87a | identical bytes
+
+arxiv/gerbner-berge-turan-gaps-arxiv.tar.gz
+note: Running TeX ...
+note: Rerunning TeX because "manuscript.out" changed ...
+note: Running xdvipdfmx ...
+note: Writing `manuscript.pdf` (168.7958984375 KiB)
+note: Writing `manuscript.log` (10.111328125 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+Exit 0 | no warnings, box errors or unresolved references
+TeX SHA-256 8d14f9fcb184f0fdf9791d8b25a742fc67bb9522296a06e31bd8fc602a6760ed
+PDF SHA-256 4984bdbe40db7e65f5cc978332c9f97509dbf559b8e7f79bd862ba46c0b2d87a | identical bytes
+
+arxiv/gerbner-berge-turan-gaps-arxiv.zip
+note: Running TeX ...
+note: Rerunning TeX because "manuscript.aux" changed ...
+note: Running xdvipdfmx ...
+note: Writing `manuscript.log` (10.111328125 KiB)
+note: Writing `manuscript.pdf` (168.7958984375 KiB)
+note: Skipped writing 2 intermediate files (use --keep-intermediates to keep them)
+Exit 0 | no warnings, box errors or unresolved references
+TeX SHA-256 8d14f9fcb184f0fdf9791d8b25a742fc67bb9522296a06e31bd8fc602a6760ed
+PDF SHA-256 4984bdbe40db7e65f5cc978332c9f97509dbf559b8e7f79bd862ba46c0b2d87a | identical bytes
+
+17 pages | 8 numbered sections | 12 numbered equations
+32 labels | 57 reference uses | 0 duplicate labels | 0 undefined references
+5 entries | 12 citation keys used including repeats | 0 undefined citations | 0 uncited entries
+7-bit ASCII TeX | 0 non-ASCII bytes | inline bibliography | no external content inputs
+TeX warnings 0 | overfull boxes 0 | underfull boxes 0 | missing characters 0
+All 26 PDF fonts embedded | 0 attachments | text blocks within page bounds
+69 internal links resolved | 7 distinct external destinations matched to TeX
+All pages rendered using Poppler and visually inspected. Metadata and privacy checks passed.
+All journal citation fields checked against DOI records. Local document links checked.
+
+LEAN RECORD | historical evidence, no new Lean invocation
+Copied proof compared byte for byte with the supplied source.
+The first import is OMAStatements.S_arxiv_2301_01137. The statement is external.
+The proof uses the type of the conjecture. Its original interface has a placeholder body.
+G6.strictly_more gives a lower gap of one at n=48s+3 for all sufficiently large s.
+The exact upper bound, general gaps and order bound are proved in the paper.
+The recorded type guard, polarity, digest, counts, axiom list and verdict agree.
+Statement revision          e4667ef74f33b175e624f4cbc5afba29a1b8942e
+Statement SHA-256           219c7d6c0d9228d0c0ffd5d2a93f470917e3545ba67db674302aac8e2b61ef10
+Original build log SHA-256  6d62ccbacf610492d239bbff293edd6c416f1a51d28e9373f1b8a157b8ca4ffd
+Original verdict SHA-256    734240bb22eea1541c89d119827e2fe00828309264ed91821326a2c8c5532fda
+Verified proof SHA-256      be455e1349ff5aca442cb9080a4cc0843aa1c87e52d0b27de70ae6977f1eeaa6
+UTF-8 LF | 6027 lines | 304672 bytes | 0 sorry or admit tokens in proof
+Recorded exit code 0 | recorded statement check and axiom report
+Lean (version 4.33.1, aarch64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+'OMA.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+  "ok": true,
+  "polarity": "disproof",
+  "theorem": "OMA.disproof",
+  "errors": [],
+  "verdict": "accepted",
+
+PYTHON REPLAY | CPython 3.14.8
+Standard library only. Assertions enabled. Full stdout follows for every command.
+Each file passed py_compile and rejects optimized execution. Stderr was empty on replay.
+
+$ python -B code/verify_one.py
+r=6, block=28, test_vertices=117, paths=611, blocks=1232, |V(F)|=34613, |E(F)|=4827023
+  144 selector patterns, 11 lifts, 28 end cases, A=9/8, second coefficient=267/8. PASS
+r=7, block=32, test_vertices=117, paths=728, blocks=1467, |V(F)|=47061, |E(F)|=9004875
+  144 selector patterns, 11 lifts, 28 end cases, A=5/4, second coefficient=159/4. PASS
+r=12, block=52, test_vertices=117, paths=1313, blocks=2642, |V(F)|=137501, |E(F)|=78446495
+  144 selector patterns, 11 lifts, 28 end cases, A=15/8, second coefficient=573/8. PASS
+Exit 0
+
+$ python -B code/verify_gaps.py
+r=6 gap=1 shared=False block=28 test_vertices=117 paths=611 blocks=1232 |V(F)|=34613 |E(F)|=4827028
+  144 selector patterns, 11 lifts, 6 oriented full-edge partitions, 3 projections. PASS
+r=6 gap=2 shared=False block=49 test_vertices=229 paths=1207 blocks=2424 |V(F)|=119005 |E(F)|=29094603
+  240 selector patterns, 13 lifts, 30 oriented full-edge partitions, 9 projections. PASS
+r=6 gap=3 shared=False block=70 test_vertices=349 paths=1837 blocks=3684 |V(F)|=258229 |E(F)|=90254551
+  240 selector patterns, 13 lifts, 168 oriented full-edge partitions, 27 projections. PASS
+r=6 gap=4 shared=False block=91 test_vertices=487 paths=2557 blocks=5124 |V(F)|=466771 |E(F)|=212168693
+  240 selector patterns, 13 lifts, 990 oriented full-edge partitions, 81 projections. PASS
+r=7 gap=2 shared=False block=56 test_vertices=229 paths=1436 blocks=2883 |V(F)|=161677 |E(F)|=54223623
+  240 selector patterns, 13 lifts, 30 oriented full-edge partitions, 9 projections. PASS
+r=6 gap=1 shared=True block=28 test_vertices=117 paths=326 blocks=662 |V(F)|=18653 |E(F)|=2592628
+  144 selector patterns, 11 lifts, 6 oriented full-edge partitions, 3 projections. PASS
+r=6 gap=2 shared=True block=49 test_vertices=229 paths=562 blocks=1134 |V(F)|=55795 |E(F)|=13608153
+  240 selector patterns, 13 lifts, 30 oriented full-edge partitions, 9 projections. PASS
+r=6 gap=3 shared=True block=70 test_vertices=349 paths=742 blocks=1494 |V(F)|=104929 |E(F)|=36599551
+  240 selector patterns, 13 lifts, 168 oriented full-edge partitions, 27 projections. PASS
+r=6 gap=4 shared=True block=91 test_vertices=487 paths=922 blocks=1854 |V(F)|=169201 |E(F)|=76774343
+  240 selector patterns, 13 lifts, 990 oriented full-edge partitions, 81 projections. PASS
+r=7 gap=2 shared=True block=56 test_vertices=229 paths=662 blocks=1335 |V(F)|=74989 |E(F)|=25096455
+  240 selector patterns, 13 lifts, 30 oriented full-edge partitions, 9 projections. PASS
+Exit 0
+
+$ python -B code/verify_obstructions.py
+F6 compressed: 1349 vertices; 611 paths; 34613 vertices and 4827023 edges expanded
+Admissible X-slot allocations attempted per row: [0, 2325, 5489, 22, 1, 1, 1, 1, 1, 1, 1] total 7843 survivors 0
+6-colour selector branches refuted: 144 [(1, 12), (2, 12), (3, 12), (4, 12), (5, 12), (6, 12), (7, 12), (8, 12), (9, 16), (10, 16), (11, 16)]
+11 lifts passed, including a proper 7-colouring on all edges. chi=7.
+gap 1 : 6 oriented splits, 3 matchings, 3 projections passed
+gap 2 : 30 oriented splits, 21 matchings, 9 projections passed
+gap 3 : 168 oriented splits, 229 matchings, 27 projections passed
+Local example surplus 47751. Finite comparison error <= 9517/50000000 < 1/1000.
+Exit 0
+
+$ python -B code/verify_profiles.py
+r=k=5 denominator=1: pairs=1024 admissible=918 min_max_slack=1 max_min_link=0 both_links_ge_baseline=0 min_max_slack_if_both=-
+r=k=5 denominator=2: pairs=59049 admissible=46656 min_max_slack=1/2 max_min_link=1 both_links_ge_baseline=10 min_max_slack_if_both=1/2
+r=k=6 denominator=1: pairs=4096 admissible=3942 min_max_slack=1 max_min_link=0 both_links_ge_baseline=0 min_max_slack_if_both=-
+r=k=6 denominator=2: pairs=531441 admissible=478224 min_max_slack=1/2 max_min_link=9/8 both_links_ge_baseline=20 min_max_slack_if_both=1/2
+Exit 0
+
+$ python -B code/verify_concordance.py
+2891  GerbnerH1.stability_of_F_free
+3053  G6.Row
+3070  G6.shape
+3101  G6.Arc
+3109  G6.base
+3137  G6.code
+3168  G6.allow
+3175  G6.Wire
+3181  G6.act
+3262  G6.Ffin
+3290  G6.Safe
+3319  G6.read_copy
+3499  G6.exclude
+3532  G6.chi_eq
+3684  G6.lift_row
+3732  G6.transv_card
+3828  G6.count_A
+3879  G6.Lower.graph
+4214  G6.Lower.model_free
+4244  G6.lower8
+4496  G6.pack_cover
+4651  G6.Layout.bounds
+4730  G6.Board.pairs
+4878  G6.half_five
+5029  G6.Layout.special_sum
+5176  G6.overall_bound
+5272  G6.comparison
+5315  G6.force_all
+5469  G6.Original.classify
+5567  G6.max_graph
+5612  G6.almost_partition
+5673  G6.exact_board
+5695  G6.isolated
+5816  G6.cut_cliques
+5879  G6.pick_all
+5921  G6.Extendible.add_free
+5929  G6.extra_set
+5970  G6.no_berge
+5999  G6.strictly_more
+6021  OMA.disproof
+PASS: 40 distinct qualified names and declaration start lines.
+Lean proof: 304672 bytes, 6027 lines, SHA-256 be455e1349ff5aca442cb9080a4cc0843aa1c87e52d0b27de70ae6977f1eeaa6
+Exit 0
+
+All four mathematical replays match the supplied outputs after newline normalization
+and spelling out the profile grid denominator. The fifth verifies the concordance.
+The finite checks give no asymptotic order threshold.
+
+SHA-256 | paths relative to the package root
+The detached SHA256SUMS file also covers this log. Neither file hashes itself.
+f503e4bff5628b0dbe4e2a27812b940c4e807965d1c90ac95ea316f441749782  README.md
+39d071c2ff1f77030868a0403047dcce704ad37c03522b79337c89660ec9efff  STAGE_B_LITERATURE_BASELINE.md
+4fc1ff384787f4bbf8d8f97af6ca0b50a5194d8233420901be21c39cc7fbe7d2  arxiv/gerbner-berge-turan-gaps-arxiv.tar.gz
+3bb42037fb9444c3c7a96b4bd1fd7ba4127bbca5022d7a5f7ec68cecf46e6990  arxiv/gerbner-berge-turan-gaps-arxiv.zip
+8247ba9b58ae0289c154828b220722f8cc97c465aa3515281a1710a5d09c104f  code/verify_concordance.py
+aa3edd253327ac0e5d91b809308ce6f660f24f1a3979d9f48dbd72356d210605  code/verify_gaps.py
+2f445fc1a9176f9b35fd1de93b802910b50878eed9204540c1d5d3c329d08543  code/verify_obstructions.py
+20cce31746b68c9add7d94da2044f801ab1ba2f40217178e9c5c5508c6f6b437  code/verify_one.py
+31a8e0829aaed102e6c169dad2023bfe6198817716a1e4f28479b186123083f2  code/verify_profiles.py
+be455e1349ff5aca442cb9080a4cc0843aa1c87e52d0b27de70ae6977f1eeaa6  lean/GerbnerBergeTuran.lean
+495dd9c840e090cc1cd3392e25863c971543ec8fcfdc1433372282e8ee046d6b  lean/lean_audit.log
+fb080330400ef590d7fe1dc02cf5ab3ecfee45d49f6f68da6ab5daaa4a2060d1  paper/manuscript.log
+4984bdbe40db7e65f5cc978332c9f97509dbf559b8e7f79bd862ba46c0b2d87a  paper/manuscript.pdf
+8d14f9fcb184f0fdf9791d8b25a742fc67bb9522296a06e31bd8fc602a6760ed  paper/manuscript.tex

@@ -1,0 +1,1092 @@
+\ifdefined\XeTeXversion\else\ifdefined\pdfoutput\pdfoutput=1\fi\fi
+\documentclass[11pt]{amsart}
+\usepackage{iftex}
+\usepackage{amssymb,booktabs}
+\ifXeTeX
+  \usepackage[xetex,hidelinks]{hyperref}
+\else
+  \usepackage[hidelinks]{hyperref}
+\fi
+\hypersetup{
+  pdftitle={Prescribed gaps in non-degenerate Berge-Turan problems},
+  pdfauthor={Raditya Muhyidin Wijaya},
+  pdfsubject={A counterexample to Conjecture 1.2 of Daniel Gerbner},
+  pdfkeywords={Berge hypergraph, generalized Turan number, stability, Lean 4}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\br}{\operatorname{br}}
+\newcommand{\rb}{\operatorname{rb}}
+\newcommand{\cl}[1]{\texttt{#1}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\A}{F^{\mathrm{I}}_r}
+\newcommand{\B}{F^{\mathrm{II}}_{r,d}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\row}[1]{\textup{#1}}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\begin{document}
+\title[Prescribed Berge--Tur\'an gaps]{Prescribed gaps in non-degenerate\\
+Berge--Tur\'an problems}
+\author{Raditya Muhyidin Wijaya}
+\thanks{Independent Researcher. ORCID
+\href{https://orcid.org/0009-0000-7625-6596}{0009-0000-7625-6596}.}
+\date{30 December 2026}
+\subjclass[2020]{05C35 (primary), 05C65, 05C15, 68V20 (secondary)}
+\keywords{Berge hypergraph, generalized Tur\'an number, clique count,
+stability, red--blue graph, Lean 4}
+
+\begin{abstract}
+For every $r\ge6$ and $d\ge1$ we construct a fixed graph $F$ of
+chromatic number $r+1$ for which the Berge--Tur\'an number in
+uniformity $r$ exceeds the maximum number of $r$-cliques in an
+$F$-free graph by exactly $d$ for all sufficiently large orders.
+This disproves Gerbner's Conjecture 1.2. We encode several local
+obstructions in one forbidden graph. A comparison of clique counts
+at order $n^{r-1}$ forces three parts with many internal edges.
+One such edge determines a partition of the exceptional vertices
+that permits exactly $d$ extra hyperedges. The forbidden graph can
+be chosen with $O_r(d^2)$ vertices. A separate construction gives a
+disproof in uniformity six formalized in Lean~4.33.1.
+\end{abstract}
+\maketitle
+
+\section{The two extremal numbers}\label{sec:intro}
+
+How many hyperedges can be added to the family of all $r$-cliques
+of an extremal $F$-free graph without creating a Berge copy of $F$?
+When $\chi(F)>r$, Gerbner conjectured that for large orders even
+one extra hyperedge is impossible. We show that the exact number
+can be prescribed.
+
+Graphs are finite and simple. Copies need preserve only edges.
+Write $k_j(G)$ for the number of $j$-element sets spanning a clique
+in $G$. A Berge copy of $F$ in a simple $r$-uniform hypergraph $\HH$
+consists of injections $f:V(F)\to V(\HH)$ and
+$\varphi:E(F)\to E(\HH)$ with $\{f(x),f(y)\}\subseteq\varphi(xy)$
+for every $xy\in E(F)$. On $n$ vertices put
+\[
+ C_r(n,F)=\ex(n,K_r,F),\qquad
+ \br_r(n,F)=\ex_r(n,\mathrm{Berge}\text{-}F).
+\]
+The first maximum counts $r$-cliques in an $F$-free graph. The
+second counts hyperedges in a Berge-$F$-free $r$-graph. Taking
+the cliques as hyperedges gives $C_r(n,F)\le\br_r(n,F)$, since
+projecting a Berge copy onto the vertices would give a graph copy.
+
+For $3\le r<\chi(F)$, Gerbner \cite[Conjecture~1.2 and
+Theorem~1.3]{gerbner} proposed eventual equality and proved that
+the difference is $O_{F,r}(1)$. His Theorems~1.4 and~1.5 give
+equality for graphs with a colour-critical vertex, for $r=3,4$,
+and for sufficiently large chromatic number at each fixed $r$.
+Here we take $\chi(F)=r+1$. It will be useful to keep track of
+the intermediate maximum
+\begin{equation}\label{eq:rb}
+ \rb_r(n,F)=\max_{B\subseteq G}\{k_r(B)+e(G)-e(B)\},
+\end{equation}
+where $G$ is $F$-free of order $n$ and $B$ is spanning. Think of
+the edges of $B$ as blue and the remaining edges as red.
+
+\begin{theorem}[One extra hyperedge]\label{thm:one}
+For every $r\ge6$ there is a graph $\A$ of chromatic number $r+1$
+such that, for $F=\A$ and all sufficiently large $n$,
+\[
+ \br_r(n,F)=\rb_r(n,F)=C_r(n,F)+1 .
+\]
+In particular $J=F^{\mathrm{I}}_6$ has $\chi(J)=7$ and satisfies
+\begin{equation}\label{eq:lean}
+ C_6(48s+3,J)+1\le\br_6(48s+3,J)
+ \qquad\text{for all sufficiently large integers }s .
+\end{equation}
+\end{theorem}
+
+The assertion \eqref{eq:lean} alone contradicts every proposed
+threshold for this $J$. It is the inequality proved in the Lean
+supplement. The next theorem uses a different graph, even at $d=1$.
+
+\begin{theorem}[Prescribed gap]\label{thm:many}
+For all integers $r\ge6$ and $d\ge1$ there is a finite graph
+$F=\B$ with $\chi(F)=r+1$ such that for all $n\ge n_0(r,d)$,
+\begin{equation}\label{eq:main}
+ \br_r(n,F)=\rb_r(n,F)=C_r(n,F)+d .
+\end{equation}
+A variant of the construction gives the same conclusion with
+$|V(F)|\le c_r d^2$ for a constant $c_r$ depending only on $r$.
+\end{theorem}
+
+\begin{corollary}\label{cor:order}
+For each fixed $r\ge6$ and every sufficiently large $m$ there
+is an $m$-vertex graph $F$ of chromatic number $r+1$ for which
+$\br_r(n,F)-C_r(n,F)=\Omega_r(\sqrt m)$ for all sufficiently
+large $n$ depending on $r,m$.
+\end{corollary}
+
+\subsection{The missing pairs}
+Suppose an $F$-free graph $B$ attains $C_r(n,F)$ and some $r$-set
+$Q$ fails to span a clique, yet $B+e$ is $F$-free for every pair
+$e\subset Q$. Here adding an existing edge changes nothing.
+We can add $Q$ as a hyperedge to the family of $r$-cliques.
+Indeed at most one edge of a Berge copy could use $Q$. All other
+edges would project to edges of $B$, forcing a copy of $F$
+in $B$ or in one of the graphs $B+e$.
+
+Matt Gaiser (\cl{@MattGaiser}) \cite{gaiser} gave the configuration
+behind this observation. In a balanced complete $k$-partite graph,
+split three classes into equal halves. Add $u,v,w$ with $u$ seeing
+one half and $v,w$ the opposite half in each split class, all three
+seeing every unsplit class. Include $vw$. Gaiser's extra hyperedge
+consists of $u,v,w$ and one vertex from each unsplit class.
+The two difficult pairs $uv$ and $uw$ have common neighbours in
+only $k-3$ independent classes. He also computed the normalized
+clique degree $(k+3)/8$ and observed that it exceeds the ordinary
+value $1$ precisely for $k\ge6$. His later note explains why
+replacing exceptional vertices by universal vertices can conflict
+with keeping edges inside the classes.
+
+What remained was to find a fixed $F$ for which a clique maximizer
+has the required pattern. We construct such an $F$ and prove both
+extremality and the matching upper bound. The proof forces the
+limiting proportions by counting cliques through internal edges.
+A second set of conditions then forces exact disjointness where
+it is needed. For the prescribed gap we replace the three vertices
+by groups of sizes $d$ and $2d$. A single internal edge identifies
+these groups throughout the graph. We also give the order bound
+and a formal disproof for the first construction.
+
+\subsection{Red edges and the proof strategy}
+The red--blue bound $\br_r(n,F)\le\rb_r(n,F)$ is due to
+F\"uredi, Kostochka and Luo \cite{fkl} and independently Gerbner,
+Methuku and Palmer \cite{gmp}, as recorded in
+\cite[Lemma~1.1]{gerbner}. We recall the proof in
+Section~\ref{sec:finish}. In the public discussion of the conjecture,
+\cl{@perturbedmuffin} gave a reduction by Hall's theorem separating
+the boundedness of the number of red edges in a maximizer from
+the question whether a bounded set of red edges can increase
+the objective. The stability argument of \cl{@longvvy} addresses
+the first issue and supplies the stability proof used in our
+formalization. Even one red edge can increase the objective in
+our examples. The extra hyperedge argument is essential to pass
+from this fact to a disproof of the conjecture.
+
+For both constructions, Sections~\ref{sec:tests}--\ref{sec:force}
+give a common description of graphs within $n^2$ cliques of the
+maximum. Section~\ref{sec:exact} uses the different final tests
+to show that at most $d$ edges of such a graph can lie in at most
+$n^2$ cliques, with $d=1$ for the first construction. This suffices
+for the upper bound because every red edge of a competing graph
+must be in few cliques.
+
+\section{Encoding local obstructions in one graph}\label{sec:tests}
+
+Fix $r\ge6$. In construction I take $d=1$, and in construction II
+take any $d\ge1$. For both let
+\[
+ q=3d,\qquad D=q+1,\qquad L=Dr+q+1 .
+\]
+A \emph{test} is a graph in which each vertex is either \emph{special}
+or \emph{pinned} to a label in $[r]=\{1,\ldots,r\}$. Specifying a
+graph in $i$ pins all those vertices to $i$. Vertices are distinct
+unless identified explicitly. A separate edge uses two new vertices.
+A matching of size $t$ consists of $t$ disjoint edges. Only the
+listed edges are required. A special vertex without specified
+incidences is isolated within the test.
+
+The role of the tests is easiest to see in a host close to a
+complete $r$-partite graph. A pin will prescribe an ordinary
+part and a special vertex will require many neighbours in every
+part. Tests 1--4 give bounds before the number of exceptional
+vertices is known. Tests 5--7 give exact restrictions once that
+number reaches $q$. The remaining tests control common neighbours
+and edges among the exceptional vertices. To forbid this entire
+list by a single graph we use a selector that forces at least one
+test in every copy and allows any one embedded test to extend
+under suitable density assumptions.
+
+\subsection{The lists}
+Both constructions start with the following seven tests.
+\begin{center}
+\small
+\begin{tabular}{@{}rp{0.88\linewidth}@{}}
+\toprule
+Test & Common requirements\\
+\midrule
+1 & $q+1$ special vertices.\\
+2 & $q+1$ vertex-disjoint copies of $K_{1,D+1}$ in 1.\\
+3 & A matching of size $q+1$ in each of $1,2,3,4$.\\
+4 & One special vertex joined to all endpoints of a matching of
+size $q$ in 1.\\
+5 & $q$ special vertices and a $K_{1,D+1}$ in 1.\\
+6 & $q$ special vertices and one edge in each of $1,2,3,4$.\\
+7 & $q$ special vertices and an edge in 1 with both ends adjacent
+to the same special vertex.\\
+\bottomrule
+\end{tabular}
+\end{center}
+For construction I append the following four tests. Each has
+exactly three special vertices $x,y,z$.
+\begin{center}
+\small
+\begin{tabular}{@{}rp{0.88\linewidth}@{}}
+\toprule
+Test & Additional requirements for construction I\\
+\midrule
+I8 & The triangle $xyz$.\\
+I9 & A vertex in 1 adjacent to $x,y,z$ and a separate edge in 1.\\
+I10 & Two vertices in 1 adjacent respectively to $x,y$ and to
+$x,z$, and a separate edge in 1.\\
+I11 & A vertex in 1 adjacent to $x,y$, a vertex in 2 adjacent to
+$x,z$, and a separate edge in each of 1 and 2.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Construction II instead uses the following list after test 7.
+Each row has exactly $q$ special vertices. A \emph{marked edge}
+specifies a partition $U\cup W$ of these vertices into groups of
+sizes $d,2d$ and an edge $st$ in 1, with $s$ adjacent to all of
+$U$ and $t$ to all of $W$. At $d=1$ omit \row{II9} and \row{II13}.
+For $d\ge2$ the two sets required in \row{II9} fit since $2d+2\le3d$.
+\begin{center}
+\small
+\begin{tabular}{@{}rp{0.86\linewidth}@{}}
+\toprule
+Test & Additional requirements for construction II\\
+\midrule
+II8 & A vertex in 1 adjacent to $2d+1$ specials and a separate
+edge in 1.\\
+II9 & An edge in 1 whose ends are joined respectively to two
+disjoint sets of $d+1$ special vertices.\\
+II10 & A marked edge and a further vertex in 1 adjacent to a
+member of each group.\\
+II11 & A marked edge, a vertex in 2 adjacent to a member of each
+group, and a separate edge in 2.\\
+II12 & A marked edge and a vertex of $U$ adjacent to two distinct
+vertices of $W$.\\
+II13 & A marked edge and a vertex of $W$ adjacent to two distinct
+vertices of $U$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Fix a proper default colouring $c$ of each test, ignoring the pins.
+In I use colour 1 for star centres, first endpoints of matching edges
+and the common neighbours in \row{I9}--\row{I11}, and colour 2 for
+leaves and second endpoints. Use colour 3 for specials, except in
+\row{I8}, where the triangle receives $1,2,3$. In II the special
+vertices induce a bipartite graph, as do the pinned vertices.
+Colour these two graphs separately with palettes $\{1,2\}$ and
+$\{3,4\}$. Any such choice works.
+
+\subsection{The selector}
+A block consists of $L$ new independent vertices. Joining two
+sets means adding all edges between them. Take disjoint copies
+of all the tests and pairwise joined anchor blocks $A_1,\ldots,A_r$.
+Every further block has a list $I\subseteq[r]$, meaning that we
+join the block to exactly those anchors $A_j$ with $j\notin I$.
+The only other edges are specified below.
+
+Divide the tests in order into three groups of sizes $4,4,3$ for
+eleven tests or $5,4,4$ for thirteen. Within group $b$ give the
+tests distinct codes, using the first available labels in
+$[r]\setminus\{b\}$ in increasing order. This works even when
+$r=6$. Take a block $S$ with list $\{1,2,3\}$, joined to three
+blocks $S_b$, $1\le b\le3$. The list of $S_b$ consists of $b$
+and the codes of group $b$.
+
+In a test of group $b$ and code $t$, for each vertex $v$ use
+all labels $j$ except the pin of $v$, with all $r$ labels used
+if $v$ is special. For each such $(v,j)$ let $\ell$ be the least
+label outside $\{j,t,c(v)\}$. Add two private blocks and the joins
+\begin{equation}\label{eq:path}
+ S_b\mathbin{-}D_{v,j}\mathbin{-}P_{v,j}\mathbin{-}v,\qquad
+ I(D_{v,j})=\{t,\ell\},\quad I(P_{v,j})=\{j,\ell\}.
+\end{equation}
+In particular $v$ is joined to the entire last block.
+The result is an ordinary graph $F$. Pins, lists and codes serve
+only to define the edges. There are no labels to preserve in a copy.
+
+Consider a labelling of blocks respecting the lists, with each
+$A_i$ labelled $i$ and joined blocks labelled differently.
+If $S$ has label $b$, the label of $S_b$ must be a code $t$
+of group $b$. In this \emph{active} test \eqref{eq:path} forces
+labels $\ell,j$ on the two private blocks. Conversely we can
+activate any one test alone. Give $S,S_b$ the labels $b,t$,
+and $S_{b'}$ the label $b'$ for $b'\ne b$. Use $\ell,j$ on
+the selected paths. On every other path use the local code and
+$\ell$, in that order, and give the inactive test vertices their
+default colours. Each inactive code differs from the label of
+the parent block and $\ell\ne c(v)$.
+
+\begin{lemma}\label{lem:chi}
+Both graphs have chromatic number $r+1$.
+\end{lemma}
+\begin{proof}
+In an $r$-colouring the nonempty anchor palettes are pairwise
+disjoint and hence singletons. Rename their colours by the
+indices and choose one colour used on each other block. These
+choices give a labelling as above. In an active test every
+special vertex is denied all colours and each pinned vertex
+can use only the pin. The only tests without specials, 2 and 3,
+each contain an edge with equal pins. Thus no test can be active,
+a contradiction. For an $(r+1)$-colouring activate test 1 alone,
+colour each block uniformly by the chosen label and use colour
+$r+1$ on the $q+1$ vertices of test 1.
+\end{proof}
+
+\subsection{Reading and extending a test}
+In both directions below we may permute the ordinary parts.
+
+\begin{lemma}\label{lem:read}
+Suppose a host is partitioned into $r$ ordinary parts $V_i$ of
+internal maximum degree at most $D$ and a set $X$ of at most $q$
+exceptional vertices. A copy of $F$ gives a test in which all
+specials lie in $X$ and a vertex pinned to $i$ lies in $V_i\cup X$,
+after one permutation of the parts.
+\end{lemma}
+\begin{proof}
+At least $L-q=Dr+1$ vertices of each block are ordinary. Label the
+block by a part containing at least $D+1$ of them. Joined blocks
+cannot have the same label, by the degree bound. The anchors
+therefore determine a permutation. After relabelling, all lists
+are respected. In the active test the image of $v$ sees at least
+$D+1$ vertices of $V_j$ for every $j$ used in \eqref{eq:path},
+so cannot itself be in any such $V_j$.
+\end{proof}
+
+\begin{lemma}\label{lem:lift}
+Suppose a sequence of hosts of growing order $n$ has disjoint
+parts $V_i$ of sizes $n/r+o(n)$. In each part all but $o(n)$
+vertices miss only $o(n)$ vertices of the other parts, uniformly.
+Suppose a test is embedded injectively with every pin in the
+prescribed part missing only $o(n)$ cross neighbours, and each
+special vertex having $\Omega(n)$ neighbours in every part.
+Then the hosts contain $F$ for all sufficiently large indices.
+The specials may lie anywhere.
+\end{lemma}
+\begin{proof}
+Activate the embedded test alone. Put the new vertices successively
+into the parts specified by the block labels and default colours,
+using distinct typical vertices, meaning those satisfying the
+uniform bound. Previously placed new neighbours each exclude
+$o(n)$ candidates since their labels differ from the current one.
+Only vertices of the last blocks of active paths touch the given
+embedding, and each has just one prescribed neighbour there.
+For a pinned neighbour the current part differs from the pin.
+For a special neighbour start with the linearly many neighbours
+in the current part. In either case the exclusions of atypical
+vertices, earlier images and missing neighbours leave a choice
+since $F$ is fixed.
+\end{proof}
+
+\section{Hosts avoiding the forbidden graph}\label{sec:hosts}
+
+Call a part \emph{occupied} if it contains an internal edge.
+Write $N_i(x)=N_G(x)\cap V_i$. Consider a host with $r$ ordinary
+parts and exactly $q$ exceptional vertices $X$.
+We impose the following common conditions.
+\begin{enumerate}
+\item[\textup{(a)}] Internal degrees are at most $D$ and at most
+three parts are occupied.
+\item[\textup{(b)}] For each $x\in X$, the set $N_i(x)$ is independent
+in $V_i$ for every $i$.
+\end{enumerate}
+For I impose the additional condition
+\begin{enumerate}
+\item[\textup{(I)}] The graph on $X$ is triangle-free. At most one
+pair of $X$ has a common neighbour anywhere in the union of the
+occupied parts.
+\end{enumerate}
+For II impose instead
+\begin{enumerate}
+\item[\textup{(II)}] There is a partition $X=U\cup W$ with
+$|U|=d$, $|W|=2d$. In occupied parts each ordinary vertex has
+exceptional neighbours in at most one group. The edges between
+$U$ and $W$ form a matching. Edges within the groups are unrestricted.
+\end{enumerate}
+
+\begin{lemma}\label{lem:safe}
+Conditions \textup{(a)}, \textup{(b)} and the respective additional
+condition imply $F$-freeness for arbitrary edges between ordinary parts.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:read}. Test 1 needs more than $q$ exceptional
+vertices. In test 2 an entire star avoids $X$, contradicting the
+degree bound. In test 3 one edge in each of four matchings avoids
+$X$, forcing four occupied parts. In test 4 the special vertex
+leaves only $q-1$ places in $X$ to meet $q$ disjoint edges. The
+remaining ordinary edge contradicts (b). In all later tests the
+specials exhaust $X$, so every pinned vertex is ordinary. Tests
+5--7 violate (a) or (b) directly.
+
+In I, test \row{I8} requires a triangle. Each of \row{I9}--\row{I11}
+witnesses at least two different pairs with common neighbours in
+occupied parts, the separate edges certifying occupation.
+
+In II, test \row{II8} exceeds the larger group size. In \row{II9}
+both ends would have to use $W$, which cannot contain two disjoint
+sets of size $d+1$. In a marked edge the endpoint seeing $2d$
+specials sees precisely $W$. The remaining $d$ specials give
+exactly $U$. Thus the groups in the test agree with the host
+groups. Tests \row{II10} and \row{II11} would mix the groups in
+an occupied part, and \row{II12} and \row{II13} would violate the
+matching condition.
+\end{proof}
+
+\subsection{A lower comparison graph}
+For fixed $r,d$ let $n$ tend to infinity and put
+\[
+ a=\frac{n-q}{r},\quad z^*=(\half,\half,\half,1,\ldots,1),\quad
+ A=e_{r-1}(z^*)=\frac{r+3}{8}.
+\]
+Here $e_j$ is the elementary symmetric polynomial of degree $j$
+in $r$ variables. Omitting a half-coordinate gives a product of
+$1/4$ and omitting a unit coordinate gives $1/8$. Thus
+$A=3/4+(r-3)/8>1$.
+
+\begin{lemma}\label{lem:lower}
+For either construction,
+\begin{equation}\label{eq:lower}
+ C_r(n,F)\ge a^r+\left(\frac{3D}{2}(r-1)+qA\right)a^{r-1}
+              -O(a^{r-2}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Partition $n-q$ vertices as evenly as possible into $r$ parts
+and include all cross edges. In each of the first three parts
+pack disjoint copies of $K_{D,D}$ leaving fewer than $2D$
+vertices uncovered. Split the part into the two sides of this
+bipartite graph, dividing the remaining vertices as evenly as
+possible. Leave the other parts independent.
+
+In I take $U=\{u\}$ and $W=\{v,w\}$. In II take groups of
+sizes $d,2d$. Make the groups complete with no edges between them.
+In each of the first three parts join one side to $U$ and the
+other to $W$. Join all of $X=U\cup W$ to every remaining part.
+Lemma~\ref{lem:safe} applies, with $vw$ the only possible
+overlapping pair in I.
+
+Count three disjoint families of cliques. Ordinary transversals
+give $a^r+O(a^{r-2})$, since the bounded deviations of part sizes
+from $a$ sum to zero. The $3Da/2+O(1)$ internal edges each give
+$(r-1)a^{r-2}+O(a^{r-3})$ ordinary cliques using just that internal
+edge, by choosing $r-2$ distinct other parts. Each exceptional
+vertex gives $Aa^{r-1}+O(a^{r-2})$ cliques using that vertex
+and $r-1$ distinct ordinary parts. Adding proves \eqref{eq:lower}.
+\end{proof}
+
+For $r=6$, $d=1$ and $n=48s+3$, we have $a=8s$. There is no
+rounding in these three counts, whose sum is exactly
+$a^6+(267/8)a^5$. We use the comparison graph only for a lower
+bound. The extra hyperedges will be added to actual maximizers.
+
+\section{Forcing the exceptional vertices}\label{sec:force}
+
+Throughout this section $G$ ranges over a sequence of $F$-free
+graphs with $n\to\infty$ satisfying
+\begin{equation}\label{eq:near}
+ k_r(G)\ge C_r(n,F)-n^2 .
+\end{equation}
+All limiting descriptions below are along subsequences. Each
+sequence admits such a subsequence, which will suffice to rule
+out infinitely many exceptional orders.
+
+\subsection{Stability and minimum clique degree}
+The stability theorem of Ma and Qiu
+\cite[Theorem~1.4 of the preprint]{mq}, also stated in
+\cite[Theorem~2.1]{gerbner}, applies with the counted clique of
+order $r$ and $\chi(F)=r+1$ by Lemma~\ref{lem:chi}. Indeed a
+balanced complete $r$-partite graph is $F$-free, and
+$n^2=o(n^r)$. Thus \eqref{eq:near} gives at least the requisite
+number of cliques. We obtain a partition into parts of sizes
+$n/r+o(n)$, with $o(n^2)$ internal edges and $o(n^2)$ missing
+cross edges. In particular, choosing a tolerance tending to zero
+sufficiently slowly, all but $o(n)$ vertices miss only $o(n)$
+cross neighbours uniformly.
+
+\begin{lemma}\label{lem:min}
+Every vertex of $G$ belongs to at least $(n/r)^{r-1}-o(n^{r-1})$
+cliques of order $r$, uniformly. If a vertex has $o(n)$ neighbours
+in some part, it misses only $o(n)$ vertices of the other parts.
+\end{lemma}
+\begin{proof}
+Use the common-neighbour replacement from Gerbner's proof of
+\cite[Theorem~1.7(i)]{gerbner}. For any vertex $v$ choose a set
+$Z$ of $|V(F)|$ typical vertices in one part $P$, excluding $v$.
+Replace the neighbourhood of $v$ by the common neighbours of $Z$
+outside $P$, excluding $v$ itself. Any new copy would use $v$.
+At most $|V(F)|-1$ other vertices are used, so replacing $v$ in
+the copy by an unused member of $Z$ gives a copy in the old graph.
+
+Each part other than $P$ has $n/r-o(n)$ available neighbours
+of the new $v$. Among their transversals each missing cross edge
+spoils only $O(n^{r-3})$ choices. Thus the new clique degree is
+at least $(n/r)^{r-1}-o(n^{r-1})$. Only cliques through $v$ change,
+and by \eqref{eq:near} the increase is at most $n^2=o(n^{r-1})$.
+The estimates are independent of $v$.
+
+If $v$ has $o(n)$ neighbours in one part, only $o(n^{r-1})$
+cliques through $v$ use such a neighbour or an internal edge
+among the other vertices. All remaining cliques take one neighbour
+from each other part. The product of these $r-1$ neighbour counts
+is at least $(n/r)^{r-1}-o(n^{r-1})$. Each factor is at most
+$n/r+o(n)$, proving the assertion.
+\end{proof}
+
+\subsection{Separating the ordinary vertices}
+For each vertex take the minimum of the degrees into the original
+parts. The $(q+1)$st largest minimum is $o(n)$. Otherwise on a
+subsequence $q+1$ vertices with linear degree into every part
+give test 1 and Lemma~\ref{lem:lift} embeds $F$.
+
+Pass to a subsequence where the largest $q$ minima divided by $n$
+converge. Let $X$ consist of the $p\le q$ corresponding vertices
+with positive limits. Each remaining vertex has minimum $o(n)$
+uniformly. Assign it to a part attaining that minimum and remove
+$X$ from the parts. Each mover missed $\Omega(n)$ cross neighbours
+in the old partition, so only $o(n)$ vertices move. Write $V_i$
+for the resulting ordinary parts. By Lemma~\ref{lem:min},
+\begin{equation}\label{eq:regular}
+ |V_i|=a+o(a),\quad
+ |N_i(v)|=o(a),\quad
+ |V_j\setminus N_j(v)|=o(a)\quad(v\in V_i,\ j\ne i).
+\end{equation}
+These estimates are uniform, since otherwise one can choose a
+sequence of violating vertices. The changes affect each part
+degree by $o(a)$, so every $x\in X$ still has linear degree in
+every part. By Lemma~\ref{lem:lift} no test can now occur with
+ordinary pins in the prescribed parts and specials in $X$, for
+all sufficiently large indices and any permutation of labels.
+
+\subsection{The cost of increasing a neighbourhood}
+Write $m_i=e(G[V_i])$. In each part take a maximal packing of
+vertex-disjoint $K_{1,D+1}$'s. By test 2 at most $q$ stars occur.
+Temporarily deleting their vertices costs at most $q(D+2)o(a)=o(a)$
+edges by \eqref{eq:regular} and leaves maximum degree at most $D$.
+Thus $m_i\le Da/2+o(a)$ in the original part.
+
+By test 3 only three parts can contain a matching of size $q+1$.
+Relabel to put all such parts among the first three. In any other
+part the endpoints of a maximal matching cover all edges and
+number at most $2q$. Thus $m_i=o(a)$ for $i>3$. Similarly, test 4
+bounds the matching number within $N_i(x)$ by $q-1$ for each $x\in X$,
+so this neighbourhood spans $o(a)$ edges. After the temporary
+deletion, charge each internal edge outside that induced graph
+to an endpoint outside $N_i(x)$, at most $D$ times per vertex.
+Restoring the discarded edges gives
+\begin{equation}\label{eq:cost}
+ m_i\le D\bigl(|V_i|-|N_i(x)|\bigr)+o(a).
+\end{equation}
+
+Index the $p$ exceptional vertices and pass to a further subsequence
+where $m_i/a\to f_i$ and $|N_i(x)|/a\to z_i(x)$ for all $i,x$.
+Put $\delta_i=D/2-f_i$ for $i\le3$, and $\Delta=\sum_{i=1}^3\delta_i$.
+Then $0\le\delta_i\le D/2$ and \eqref{eq:cost} implies
+\begin{equation}\label{eq:cap}
+ z_i(x)\le\half+\delta_i/D\quad(i\le3),\qquad
+ e_{r-1}(z(x))\le A+(r-1)\Delta/D .
+\end{equation}
+Indeed raise all coordinates to their caps, using 1 beyond the
+first three. Relative to $z^*$ an increase $h$ in one coordinate
+of the unit cube adds at most $(r-1)h$, since exactly $r-1$
+monomials use that coordinate.
+
+\subsection{The second coefficient}
+Ordinary transversals contribute at most
+\[
+ \prod_i |V_i|\le ((n-p)/r)^r
+   =a^r+(q-p)a^{r-1}+O(a^{r-2}).
+\]
+There are $(3D/2-\Delta+o(1))a$ internal edges in total. An
+ordinary clique using exactly one such edge chooses $r-2$
+distinct other parts. Thus each edge contributes at most
+$(r-1)(a+o(a))^{r-2}$ such cliques. For cliques with more internal
+edges, there are $O(a^2)$ disjoint pairs of edges, each with
+$O(a^{r-4})$ completions. There are only $o(a^2)$ intersecting
+pairs by \eqref{eq:regular}, each with $O(a^{r-3})$ completions.
+
+Cliques with at least two exceptional vertices contribute
+$O(a^{r-2})$, as do those with one exceptional vertex and an
+ordinary internal edge. For each $x\in X$ the remaining cliques
+through $x$ number at most $(e_{r-1}(z(x))+o(1))a^{r-1}$.
+Subtract $a^r$, divide by $a^{r-1}$ and compare with
+\eqref{eq:lower}, using $n^2=o(a^{r-1})$ in \eqref{eq:near}.
+We obtain
+\[
+\begin{aligned}
+ \tfrac{3D}{2}(r-1)+qA
+ &\le q-p+(r-1)(\tfrac{3D}{2}-\Delta)
+                       +\sum_{x\in X}e_{r-1}(z(x))\\
+ &\le q-p+(r-1)(\tfrac{3D}{2}-\Delta)+pA
+                          +\tfrac{p(r-1)}{D}\Delta .
+\end{aligned}
+\]
+Equivalently,
+\begin{equation}\label{eq:force}
+ (q-p)(A-1)+(r-1)(1-p/D)\Delta\le0 .
+\end{equation}
+The choice $D=q+1$ makes $1-p/D$ strictly positive, and $A>1$
+because $r\ge6$. Hence $p=q$ and $\Delta=0$. Equality must hold
+in the bound on every exceptional link in \eqref{eq:cap}. The
+coordinates are now bounded above by $z^*$. Lowering any one
+from this positive vector strictly decreases $e_{r-1}$ even
+with all other coordinates at their caps. Consequently
+\begin{equation}\label{eq:profile}
+ |X|=q,\qquad m_i=(D/2+o(1))a\ (i\le3),\qquad
+ z(x)=z^*\ (x\in X).
+\end{equation}
+
+Each of the first three parts therefore has a matching of size
+$q+1$, by the same cover estimate as before. With all $q$
+specials available, tests 5--7 now force maximum internal degree
+at most $D$, no internal edges outside these three parts, and
+independence of every $N_i(x)$ for $x\in X$. This proves the
+exact common conditions (a) and (b).
+
+\section{Edges in few cliques}\label{sec:exact}
+
+We continue along the subsequence from Section~\ref{sec:force}.
+In each occupied part a matching of size $q+1$ supplies a
+separate edge avoiding any two specified vertices. We will also
+use the following consequence of \eqref{eq:regular} repeatedly.
+Given subsets of linear size in $h$ distinct ordinary parts, we
+can choose a clique meeting each in one vertex in $\Omega(n^h)$
+ways. Each earlier choice rules out only $o(n)$ vertices in
+the next part. The parts distinguish the choices.
+
+In particular, every edge with an ordinary endpoint lies in
+$\Omega(n^{r-2})$ cliques of order $r$. Take $r-2$ parts avoiding
+the parts of the ordinary endpoints. In each the endpoints have
+linearly many common neighbours, by \eqref{eq:regular} and,
+for an exceptional endpoint, \eqref{eq:profile}. Apply the
+preceding observation. All these bounds are uniform on the
+subsequence.
+
+\subsection{Construction I}
+Test \row{I8} excludes a triangle on $X$. If two distinct pairs
+of $X$ have common neighbours in occupied parts, name the pairs
+$xy,xz$. Choose a witness for each pair. Coincident witnesses
+give \row{I9}, distinct witnesses in one part give \row{I10}, and
+witnesses in different parts give \row{I11}, using the separate
+edges just noted. Lemma~\ref{lem:lift} rules out each case.
+This recovers condition (I).
+
+Write $X=\{u,v,w\}$ so that neither $uv$ nor $uw$ has a common
+neighbour in an occupied part. If either pair is an edge, it lies
+in no $r$-clique. A third exceptional vertex would give a triangle,
+and the $r-3$ independent parts cannot supply $r-2$ more vertices.
+
+In $V_1$ the three neighbourhood sizes sum to $(3/2+o(1))a$.
+Only the neighbourhoods of $v,w$ can intersect, so
+$|N_1(v)\cap N_1(w)|\ge(1/2-o(1))a$. In each unoccupied part
+the corresponding intersection has size $a-o(a)$. If $vw$ is
+absent, delete $uv,uw$ when present and insert $vw$. The graph
+remains $F$-free by Lemma~\ref{lem:safe} and loses no cliques.
+One common neighbour in $V_1$ and one in each unoccupied part
+give $\Omega(n^{r-2})$ new cliques, contradicting \eqref{eq:near}.
+Thus $vw$ is present and the same count applies to it. Triangle
+avoidance now permits at most one of $uv,uw$ to be present.
+
+\subsection{Construction II}
+Fix an occupied part $V_i$. By \eqref{eq:profile} the internal
+degree deficits from $D$ are nonnegative with sum
+$D|V_i|-2m_i=o(a)$. For any $x\in X$ the number of internal
+edges meeting $N_i(x)$ is
+\[
+ \sum_{y\in N_i(x)}\deg_{G[V_i]}(y)
+      =D|N_i(x)|-o(a)=Da/2+o(a).
+\]
+Independence prevents double counting. Thus only $o(a)$ edges
+miss this neighbourhood. Since $q$ is fixed, all but $o(a)$
+edges are \emph{full}, meaning that for every $x\in X$ exactly
+one endpoint sees $x$.
+
+For a full edge the exceptional neighbourhoods of the endpoints
+partition $X$. Test \row{II8}, with a separate edge, bounds each
+side by $2d$. Both sides cannot have size at least $d+1$, by
+\row{II9} for $d\ge2$ and by $|X|=3$ for $d=1$. The sizes are
+therefore $d,2d$. Fix a full edge in $V_1$ and name the two
+groups $U,W$ in this order. This is a marked edge.
+
+Any vertex in $V_1$ seeing both groups differs from both endpoints
+and gives \row{II10}. Such a vertex in $V_2$ or $V_3$ gives
+\row{II11}, using a separate edge in that part. Thus the same
+partition works in all three occupied parts. Test \row{II12}
+bounds the degree from $U$ to $W$ by one. In the other direction
+use \row{II13} for $d\ge2$ and $|U|=1$ otherwise. Hence the
+crossing edges form a matching and condition (II) holds.
+
+A crossing edge has no common neighbour in any occupied part.
+A third exceptional vertex adjacent to both endpoints would
+give two crossing edges meeting at one endpoint. Again the
+$r-3$ independent parts are insufficient, so a crossing edge
+lies in no $r$-clique. For an edge inside one group choose a
+vertex in the other group. In $V_1$ both endpoint neighbourhoods
+avoid the neighbourhood of that vertex. All three sets have
+size $(1/2+o(1))a$, so the first two intersect in
+$(1/2+o(1))a$ vertices. Using $V_1$ and all unoccupied parts
+now gives $\Omega(n^{r-2})$ cliques through the edge.
+
+\begin{proposition}\label{prop:few}
+For either construction and all sufficiently large $n$, every
+$F$-free graph satisfying \eqref{eq:near} has at most $d$ edges
+lying in at most $n^2$ cliques of order $r$.
+\end{proposition}
+\begin{proof}
+A sequence of failures would admit the preceding subsequence.
+There at most one edge in I, or at most $|U|=d$ crossing edges
+in II, escape the uniform lower bound $\Omega(n^{r-2})$.
+Since $r-2>2$, this is impossible.
+\end{proof}
+
+\section{The exact gap}\label{sec:finish}
+
+\subsection{The upper bound}
+We recall the matching proof of the red--blue bound
+\cite{fkl,gmp,gerbner}. Take a maximum matching in the incidence
+graph between the hyperedges of a Berge-$F$-free $r$-graph
+$\HH$ on the left and vertex pairs on the right. Let $G$ consist
+of the matched pairs on the original vertex set. It is $F$-free,
+since the distinct matched hyperedges would turn any graph copy
+into a Berge copy.
+
+Starting at unmatched left vertices, follow unmatched incidences
+from left to right and matched incidences from right to left.
+Every reached pair is matched, since otherwise a shortest path
+to it augments the matching. Colour reached pairs blue and all
+other matched pairs red. Every pair in a reached hyperedge is
+reached, since the matched pair, if present, was used to reach
+that hyperedge. Each unreached hyperedge is matched to an
+unreached pair. Writing $B$ for the spanning blue graph and $t$
+for the number of red edges gives
+\[
+ |E(\HH)|\le k_r(B)+t\le\rb_r(n,F).
+\]
+
+If any pair $B\subseteq G$ in \eqref{eq:rb} satisfies
+$k_r(B)+t>C_r(n,F)+d$, then
+\[
+ 0\le k_r(G)-k_r(B)<t-d\le\binom n2 .
+\]
+Also $k_r(G)\ge k_r(B)>C_r(n,F)-n^2$. Every clique through a
+given red edge is counted in the difference. By
+Proposition~\ref{prop:few} we have $t\le d$, a contradiction.
+This proves $\br_r(n,F)\le\rb_r(n,F)\le C_r(n,F)+d$.
+
+\subsection{Adding the hyperedges}
+Take clique maximizers $G$ along any sequence of growing orders.
+Pass to the subsequence of Sections~\ref{sec:force}
+and~\ref{sec:exact}. In I set $U=\{u\}$ and $W=\{v,w\}$ with
+the names used there. In II retain the partition determined by
+the marked edge. Delete all edges between the groups and complete
+the graphs inside them. This loses no $r$-cliques. By
+Lemma~\ref{lem:safe} the result $B$ is still $F$-free and hence
+a clique maximizer. Moreover, inserting \emph{any matching}
+between the groups preserves $F$-freeness. In I such an insertion
+leaves at most two edges on $X$ and changes no ordinary
+neighbourhood. In II it preserves condition (II).
+
+In each of the $r-3$ unoccupied parts the common neighbourhood
+of all of $X$ has size $a-o(a)$ by \eqref{eq:profile} and fixed
+$q$. Choose a clique $T$ with one such vertex per part using
+\eqref{eq:regular}. Number the vertices of $U$ as $u_1,\ldots,u_d$
+and those of $W$ as $w_1,\ldots,w_{2d}$. To all $r$-cliques of
+$B$ add the $d$ hyperedges
+\begin{equation}\label{eq:extra}
+ Q_i=T\cup\{u_i,w_{2i-1},w_{2i}\},\qquad 1\le i\le d .
+\end{equation}
+These are distinct $r$-sets, each missing precisely the two
+pairs from $u_i$ to the indicated partners in $B$.
+
+In any Berge copy, at most one edge can be assigned to each
+$Q_i$. Every projected edge outside $B$ is therefore one of the
+two missing pairs for some $i$, with at most one chosen per
+index. Although the $Q_i$ share $T$, the exceptional triples
+are disjoint. The chosen pairs form a matching. The same vertex
+injection would embed $F$ into $B$ with this matching inserted,
+a contradiction. This gives $\br_r(n,F)\ge C_r(n,F)+d$.
+Infinitely many orders failing this bound would yield a sequence
+of maximizers with a subsequence satisfying it. This proves
+Theorem~\ref{thm:one} and the equality in Theorem~\ref{thm:many}.
+
+In particular $G'=B+u_1w_1$ is $F$-free and
+\[
+ k_r(B)+e(G')-e(B)=C_r(n,F)+1 .
+\]
+This disproves the bounded red-edge comparison even with a
+single red edge. Inserting a matching of size $d$ attains the
+red--blue maximum.
+
+\subsection{The order of the forbidden graph}
+In construction II we can share paths in \eqref{eq:path} among
+pinned vertices. Within each test give vertices of the same pin
+$i$ and default colour $c$ a single path for each $j\ne i$,
+joining the last block to all those vertices. Keep all paths
+of special vertices private. The choice of $\ell$ is constant
+on each shared path, so the active and default assignments are
+unchanged. Lemmas~\ref{lem:chi} and~\ref{lem:read} still apply
+vertex by vertex. In Lemma~\ref{lem:lift} a new vertex in a
+shared last block can have several prescribed neighbours. They
+are all pinned in the same different part and each excludes
+$o(n)$ choices. Their number is bounded at fixed $r,d$, so
+the proof still works. No intersection of neighbourhoods of
+different special vertices is needed.
+
+The tests together use $O(d^2)$ vertices, of which only $O(d)$
+are special. There are $O_r(1)$ shared paths for pins and
+$O_r(d)$ private paths for specials. Each block has $L=O_r(d)$
+vertices. This gives the bound $c_rd^2$ in Theorem~\ref{thm:many}.
+
+\begin{proof}[Proof of Corollary~\ref{cor:order}]
+Take $d=\lfloor\sqrt{m/c_r}\rfloor$ and pad the shortened graph
+with isolated vertices to order $m$. For $n\ge m$ the isolates
+can always be mapped to unused vertices of the vertex injection,
+in either type of copy. They impose no condition on the hyperedge
+injection. Both extremal numbers are unchanged, as is the
+chromatic number. The eventual gap is $d=\Omega_r(\sqrt m)$.
+\end{proof}
+
+\section{Why a local loss does not suffice}\label{sec:loss}
+
+We quantify the obstruction noted in \cite{gaiser}. If $x\in[0,1]^r$
+gives the fractions of an exceptional neighbourhood in the parts
+of a balanced complete $r$-partite core, define
+\[
+ D_r(x)=1+(r-1)\prod_i x_i-e_{r-1}(x).
+\]
+Take independent trials of success probabilities $x_i$ and let
+$M_x$ count failures. The expected number of successful
+$(r-1)$-subsets is $e_{r-1}(x)$. There are $r$ such subsets for
+zero failures, one for a single failure and none otherwise.
+Thus $D_r(x)=\Pr(M_x\ge2)$.
+
+\begin{proposition}\label{prop:loss}
+If $x_i+y_i\le1+\varepsilon$ in at least three coordinates of
+$x,y\in[0,1]^r$, where $0\le\varepsilon\le1$, then
+\[
+ \max\{D_r(x),D_r(y)\}\ge\half(1-\varepsilon)^3 .
+\]
+Equality holds for $x=y=z^*$ at $\varepsilon=0$.
+\end{proposition}
+\begin{proof}
+Use independent uniform variables $U_i$ on $[0,1]$, recording
+success for $x$ if $U_i\le x_i$ and for $y$ if $U_i>1-y_i$.
+In each of the three specified coordinates the probability of
+double success is at most $\varepsilon$. With probability at
+least $(1-\varepsilon)^3$ there is no double success in the three,
+so $M_x+M_y\ge3$. At least one of the two counts is then at
+least two. Apply the union bound. Three fair trials have at least
+two failures with probability $1/2$.
+\end{proof}
+
+This local loss is present at the maximizers in construction I.
+To see why the obvious replacement misses the optimum, observe
+that the least size of a colour class in any optimal colouring
+of $\A$ is four. The colouring of Lemma~\ref{lem:chi} attains four.
+If we could delete an independent colour class of size at most
+three, the remainder would be $r$-colourable. Every block would
+survive, activating some test as before. Every special of that
+test must have been deleted, as must an endpoint of each edge
+with equal pins. Tests 1--4 each need at least four deletions.
+Tests 5--7 and \row{I9}--\row{I11} need the three specials and
+a further vertex. In \row{I8} the triangle cannot be deleted as
+one independent class.
+
+Consequently three independent vertices universal to a balanced
+complete $r$-partite core of order $n-3$ give an $\A$-free graph.
+Indeed a copy would inherit a colouring with at most three
+vertices in the last class. But this graph gives coefficient
+$3r$ at $a^{r-1}$, below $6(r-1)+3A$ in \eqref{eq:lower}.
+Keeping the internal edges of the comparison graph while making
+even one exceptional vertex universal to the core would realize
+test 7, hence embed $\A$ by Lemma~\ref{lem:lift}. Internal edges
+therefore matter on the same scale as the local loss. At $r=5$
+we have $A=1$, so \eqref{eq:force} would no longer force $p=q$.
+The argument gives no conclusion in that uniformity.
+
+\section{Formal Verification in Lean 4.33.1}\label{sec:lean}
+
+The file \cl{GerbnerBergeTuran.lean} establishes \eqref{eq:lean}
+for the first construction. The statement module
+\cl{OMAStatements.S\_arxiv\_2301\_01137} uses
+finite simple graphs on $\mathrm{Fin}\,m$ and families of
+distinct finite sets on $\mathrm{Fin}\,n$. Graph containment
+preserves required adjacencies. Berge containment requires
+both injections of Section~\ref{sec:intro}, with unordered
+edges. The two natural-number suprema are maxima for this
+witness since the families are finite and nonempty. The
+statement quantifies over the forbidden graph and uniformity
+before the order threshold. Only the type of the problem
+declaration is used. The final declaration has the form
+\begin{center}
+\footnotesize\ttfamily
+theorem OMA.disproof : $\neg$ (type\_of\% @OMA.S\_arxiv\_2301\_01137.main)
+\end{center}
+
+\subsection*{Concordance}
+Table~\ref{tab:lean} gives fully qualified names and declaration
+start lines, counting the first import as line~1. Rows
+\cl{a} through \cl{k} encode tests 1--7 and \row{I8}--\row{I11}.
+The Lean labels start at zero. With this shift the default colours
+and group codes are those of Section~\ref{sec:tests}. The final
+block $P_{v,j}$ is called \cl{W} in the block index. For $r=6$
+there are 117 test vertices, 26 special. They require
+$26\cdot6+91\cdot5=611$ paths, hence $6+4+2\cdot611=1232$
+blocks of size 28. This gives $34\,613$ vertices.
+
+\begin{table}[htbp]
+\caption{Concordance for the six-uniform disproof}\label{tab:lean}
+\centering\small
+\renewcommand{\arraystretch}{1.00}
+\begin{tabular*}{0.99\textwidth}{@{\extracolsep{\fill}}llr@{}}
+\toprule
+Mathematical step & Declaration & Line\\
+\midrule
+Clique stability & \cl{GerbnerH1.stability\_of\_F\_free} & 2891\\
+Eleven tests & \cl{G6.Row} & 3053\\
+Test sizes & \cl{G6.shape} & 3070\\
+Required incidences & \cl{G6.Arc} & 3101\\
+Default colours & \cl{G6.base} & 3109\\
+Selector codes & \cl{G6.code} & 3137\\
+Block lists & \cl{G6.allow} & 3168\\
+Block joins & \cl{G6.Wire} & 3175\\
+Activation & \cl{G6.act} & 3181\\
+Forbidden graph on indices & \cl{G6.Ffin} & 3262\\
+Host conditions & \cl{G6.Safe} & 3290\\
+Reading a copy & \cl{G6.read\_copy} & 3319\\
+Exclusion of all tests & \cl{G6.exclude} & 3499\\
+Chromatic number seven & \cl{G6.chi\_eq} & 3532\\
+Extending a test & \cl{G6.lift\_row} & 3684\\
+Transversal count & \cl{G6.transv\_card} & 3732\\
+Clique count with internal edges & \cl{G6.count\_A} & 3828\\
+Comparison graph & \cl{G6.Lower.graph} & 3879\\
+Comparison graph is free & \cl{G6.Lower.model\_free} & 4214\\
+Lower bound scaled by eight & \cl{G6.lower8} & 4244\\
+Cover from a packing & \cl{G6.pack\_cover} & 4496\\
+Internal edge bounds & \cl{G6.Layout.bounds} & 4651\\
+Overlapping pairs & \cl{G6.Board.pairs} & 4730\\
+Value of the half profile & \cl{G6.half\_five} & 4878\\
+Exceptional links & \cl{G6.Layout.special\_sum} & 5029\\
+Upper count & \cl{G6.overall\_bound} & 5176\\
+Finite loss comparison & \cl{G6.comparison} & 5272\\
+Forced structure & \cl{G6.force\_all} & 5315\\
+Vertex classification & \cl{G6.Original.classify} & 5469\\
+Attainment of the maximum & \cl{G6.max\_graph} & 5567\\
+Partition for large orders & \cl{G6.almost\_partition} & 5612\\
+Exact host conditions & \cl{G6.exact\_board} & 5673\\
+Choice of $u$ & \cl{G6.isolated} & 5695\\
+Preserving the clique family & \cl{G6.cut\_cliques} & 5816\\
+Common transversal & \cl{G6.pick\_all} & 5879\\
+Single pair insertion & \cl{G6.Extendible.add\_free} & 5921\\
+Extra six-set & \cl{G6.extra\_set} & 5929\\
+Berge exclusion & \cl{G6.no\_berge} & 5970\\
+Strict gap at $48s+3$ & \cl{G6.strictly\_more} & 5999\\
+Negation of the conjecture & \cl{OMA.disproof} & 6021\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection*{Comparison of the arguments}
+The formal proof uses the stability development of \cl{@longvvy}
+preserved in the file. It takes $a=8s$, $h=10^{-8}a$ and $b=a+h$.
+Relative to the original partition put in $X$ the vertices with
+degree at least $h/10$ in every part. An ordinary vertex has
+degree below $h/10$ in one part and degree at least $0.95a$
+in each other part. Assign it to the former part. The remaining
+vertices form a set $Y$. Each belongs to at most $0.96a^5$
+six-cliques.
+
+Choose a set $P$ of three part indices containing every index
+whose new ordinary part has a matching of size four. For the
+internal edge counts $m_i$ in these parts put
+\[
+ \Gamma=\sum_{i\in P}\bigl(2b-\max\{m_i-22h,0\}\bigr).
+\]
+Let $\lambda_x=1/4$ if $x\in X$ has at most $3b/4$ neighbours
+in some new ordinary part outside $P$, and $\lambda_x=0$
+otherwise. With $p=|X|$ the finite comparison corresponding to
+\eqref{eq:force} gives
+\[
+ \frac{3-p}{8}+\left(5-\frac{5p}{4}\right)\frac{\Gamma}{b}
+       +\sum_{x\in X}\lambda_x+0.03|Y|<0.001 .
+\]
+All terms are nonnegative. Thus $p=3$, $Y$ is empty and every
+$\lambda_x$ vanishes. The bound on $\Gamma$ forces a four-edge
+matching in each part indexed by $P$, since without one we
+would have $m_i\le6h$. The three other parts are independent.
+There each exceptional vertex has more than $3b/4$ neighbours,
+enough with the cross-degree estimates to choose the three
+ordinary vertices of the extra six-set.
+
+The proof deletes the two pairs at $u$ when present, preserving
+the whole six-clique family. For each pair of the extra set
+it finds a containing $F$-free supergraph, which implies safety
+of adding just that pair. It does not require $vw$ to be present.
+Finally \cl{G6.strictly\_more} proves \eqref{eq:lean}, giving
+infinitely many orders exceeding any proposed threshold.
+The exact upper bound, equality for all sufficiently large
+orders, the results for general $r,d$, the order bound and
+Section~\ref{sec:loss} are mathematical arguments in this paper,
+outside the scope of the formal verification.
+
+\clearpage
+\subsection*{Verification record}
+The recorded Lean~4.33.1 check accepted the disproof. The proof
+has $6\,027$ lines with LF endings and $304\,672$ bytes in UTF-8.
+It contains no \cl{sorry} or \cl{admit} placeholders. The axiom
+report for \cl{OMA.disproof} lists exactly
+\cl{[propext, Classical.choice, Quot.sound]}. The SHA-256 digest
+of the proof, split across two lines, is
+\begin{center}\ttfamily
+be455e1349ff5aca442cb9080a4cc084\\
+3aa1c87e52d0b27de70ae6977f1eeaa6
+\end{center}
+The supplement includes the verification excerpt and finite checks
+of the constructions. For example, the two unshortened graphs at
+$r=6,d=1$ have $4\,827\,023$ and $4\,827\,028$ edges respectively.
+The finite checks play no role in the asymptotic proof.
+
+\subsection*{Disclosure of AI assistance}
+OpenAI Codex and Google Antigravity assisted with mathematical
+development, formalization, computational checks and manuscript
+preparation. The human author, Raditya Muhyidin Wijaya, takes full
+responsibility for the mathematics, code, references and conclusions.
+
+\begin{thebibliography}{9}
+
+\bibitem{fkl}
+Z.~F\"uredi, A.~Kostochka and R.~Luo,
+\emph{Avoiding long Berge cycles},
+J. Combin. Theory Ser. B \textbf{137} (2019), 55--64,
+\href{https://doi.org/10.1016/j.jctb.2018.12.001}{doi:10.1016/j.jctb.2018.12.001}.
+
+\bibitem{gaiser}
+M.~Gaiser (\cl{@MattGaiser}), public research notes on
+Gerbner's Conjecture~1.2, problem \cl{arxiv-2301.01137},
+26 December 2026, entries at 22:13 and 22:45 UTC
+(split classes and the obstruction to universal replacement).
+
+\bibitem{gerbner}
+D\'aniel Gerbner,
+\emph{On Non-degenerate Berge--Tur\'an Problems},
+Graphs and Combinatorics \textbf{40} (2024), article 37, 9 pp.,
+\href{https://doi.org/10.1007/s00373-024-02757-w}{doi:10.1007/s00373-024-02757-w}.
+Preprint \href{https://arxiv.org/abs/2301.01137}{arXiv:2301.01137} (2023).
+
+\bibitem{gmp}
+D.~Gerbner, A.~Methuku and C.~Palmer,
+\emph{General lemmas for Berge--Tur\'an hypergraph problems},
+European J. Combin. \textbf{86} (2020), 103082,
+\href{https://doi.org/10.1016/j.ejc.2020.103082}{doi:10.1016/j.ejc.2020.103082}.
+
+\bibitem{mq}
+J.~Ma and Y.~Qiu,
+\emph{Some sharp results on the generalized Tur\'an numbers},
+European J. Combin. \textbf{84} (2020), 103026,
+\href{https://doi.org/10.1016/j.ejc.2019.103026}{doi:10.1016/j.ejc.2019.103026}.
+Preprint \href{https://arxiv.org/abs/1802.01091}{arXiv:1802.01091} (2018).
+
+\end{thebibliography}
+\end{document}
